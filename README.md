@@ -24,8 +24,9 @@ No dependencies: plain Node.js (18+). Deploy to Render as a Web Service with `re
 
 1. Host taps **Print QR cards** in the lobby and prints them once. The codes are permanent, so the same cards work every game.
 2. Put the 10 site cards around the house and the generator card somewhere central.
-3. Everyone joins with the 4-digit code (or scans the lobby QR).
-4. Host sets the options and starts.
+3. In the lobby, the host names each site after where its card is (e.g. Site 3 = Laundry). Names are kept for the next game and can change any time in the lobby; the QR codes never change.
+4. Everyone joins with the 4-digit code (or scans the lobby QR).
+5. Host sets the options and starts.
 
 **Debug mode** (host, in the lobby) adds bots and buttons to fake scans, so the whole game can be tested alone.
 

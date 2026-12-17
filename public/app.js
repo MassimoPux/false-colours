@@ -23,6 +23,8 @@ function mmss(ms) {
   const t = Math.max(0, Math.ceil(ms / 1000));
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 }
+const siteName = (n) => (S.st && S.st.siteNames && S.st.siteNames[n - 1]) || `Site ${n}`;
+const hasName = (n) => !!(S.st && S.st.siteNames && S.st.siteNames[n - 1]);
 const cd = (until) => `<span data-cd="${until}">${mmss(until - now())}</span>`;
 const stamp = (t) => mmss(t).replace(/^(\d+):/, (m, a) => a + ':');
 
@@ -218,6 +220,11 @@ function viewLobby(st) {
     <label>Your own codewords (optional, comma separated). Mixed in with the built-in words.</label>
     <textarea data-set="customWords"${st.isHost ? '' : ' disabled'} placeholder="e.g. Dazzle, Rat, Rose">${esc(st.customWords)}</textarea>
   </div>
+  <h3>Site names</h3>
+  <div class="card">
+    <p class="small muted">${st.isHost ? 'Name each site after where its card is. The QR codes never change, so you only need to print them once.' : 'Where each site is.'}</p>
+    <div class="settings-grid">${st.siteNames.map((nm, i) => `<div><label>Site ${i + 1}</label><input id="sn-${i + 1}" data-sitename="${i + 1}" maxlength="24" value="${esc(nm)}" placeholder="Site ${i + 1}"${st.isHost ? '' : ' disabled'}></div>`).join('')}</div>
+  </div>
   ${st.isHost ? `
   <div class="card">
     <div class="row"><span>Debug mode <span class="small muted">(test alone with bots)</span></span>
@@ -279,7 +286,8 @@ function viewHome(st) {
   const armedCard = a ? `
     <div class="card brass armed">
       <div class="small muted">Armed</div>
-      <div class="site-n">Site ${a.site}</div>
+      <div class="site-n">${esc(siteName(a.site))}</div>
+      ${hasName(a.site) ? `<div class="small muted">Site ${a.site}</div>` : ''}
       <div class="status">
         ${a.locked ? `<span class="chip warn">${lock()} Locked</span>` : '<span class="chip on">Open</span>'}
         <span class="small muted">Arm expires in ${cd(a.expiresAt)}</span>
@@ -308,13 +316,13 @@ function viewHome(st) {
 }
 
 function debugPanel(st) {
-  const sites = Array.from({ length: 10 }, (_, i) => `<button class="small ghost" data-act="dscan" data-site="${i + 1}">${i + 1}</button>`).join(' ');
+  const sites = Array.from({ length: 10 }, (_, i) => `<button class="small ghost" data-act="dscan" data-site="${i + 1}" title="${esc(siteName(i + 1))}">${i + 1}</button>`).join(' ');
   const targets = (st.players || []).filter((p) => p.alive);
   const bots = (st.bots || []).map((b) => `
     <div class="card" style="background:var(--card2)">
-      <b>${esc(b.name)}</b> ${b.alive ? '' : '<span class="chip">out</span>'} ${b.bullet ? '<span class="chip on">bullet</span>' : ''} ${b.arm ? `<span class="chip">armed ${b.arm}</span>` : ''}
+      <b>${esc(b.name)}</b> ${b.alive ? '' : '<span class="chip">out</span>'} ${b.bullet ? '<span class="chip on">bullet</span>' : ''} ${b.arm ? `<span class="chip">armed ${esc(siteName(b.arm))}</span>` : ''}
       ${b.alive ? `<div class="row" style="margin-top:8px">
-        <select data-botsite="${b.id}">${Array.from({ length: 10 }, (_, i) => `<option>${i + 1}</option>`).join('')}</select>
+        <select data-botsite="${b.id}">${Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">${esc(siteName(i + 1))}</option>`).join('')}</select>
         <button class="small" data-act="bot" data-bot="${b.id}" data-do="arm">Arm</button>
         <button class="small" data-act="bot" data-bot="${b.id}" data-do="trigger">Trigger</button>
       </div>
@@ -334,8 +342,14 @@ function debugPanel(st) {
 function siteGrid(sites, t) {
   return `<div class="site-grid">${sites.map((s) => {
     const locked = s.lockedUntil && s.lockedUntil > t;
-    return `<div class="site-cell ${s.owner || ''}">${s.n}${locked ? `<span class="lk">${lock()} <span data-cd="${s.lockedUntil}">${mmss(s.lockedUntil - t)}</span></span>` : ''}</div>`;
+    return `<div class="site-cell ${s.owner || ''}">${s.n}${hasName(s.n) ? `<span class="nm">${esc(siteName(s.n))}</span>` : ''}${locked ? `<span class="lk">${lock()} <span data-cd="${s.lockedUntil}">${mmss(s.lockedUntil - t)}</span></span>` : ''}</div>`;
   }).join('')}</div>`;
+}
+
+// A list of named sites under the board, since names don't fit in the squares.
+function siteKey() {
+  const named = (S.st.siteNames || []).map((nm, i) => nm ? `<b>${i + 1}</b> ${esc(nm)}` : '').filter(Boolean);
+  return named.length ? `<p class="small muted" style="margin-top:8px">${named.join(' · ')}</p>` : '';
 }
 
 function viewGhost(st) {
@@ -347,11 +361,12 @@ function viewGhost(st) {
       <div class="score-row"><div class="r">Red<b>${st.scores.red}</b></div><div class="b">Blue<b>${st.scores.blue}</b></div></div>
       ${st.hold ? `<div class="hold-banner">${TEAM[st.hold.team]} holds ${st.settings.territoryTarget}+ sites. Wins in ${cd(st.hold.endsAt)}</div>` : ''}
       ${siteGrid(st.sites, t)}
+      ${siteKey()}
       <p class="small muted">Generator: ${st.generatorReadyAt <= t ? 'bullet waiting' : `next bullet in ${cd(st.generatorReadyAt)}`} · Points target ${st.settings.pointsTarget}</p>`;
   } else if (S.ghostTab === 'players') {
     const col = (team) => `<div class="col ${team}"><h2>${TEAM[team]}</h2><div class="w">Watchword: <b>${esc(st.codewords[team])}</b></div>
-      <ul class="players">${st.teams.filter((p) => p.team === team).map((p) => `<li class="${p.alive ? '' : 'dead'}"><span>${esc(p.name)}</span><span class="small">${p.bullet ? '<span class="bullet-icon" style="height:16px;width:8px"></span>' : ''}${p.arm ? `#${p.arm.site}` : ''}</span></li>`).join('')}</ul></div>`;
-    body = `<div class="teams">${col('red')}${col('blue')}</div><p class="small muted">Bullet icon = holding a bullet. #n = armed site.</p>`;
+      <ul class="players">${st.teams.filter((p) => p.team === team).map((p) => `<li class="${p.alive ? '' : 'dead'}"><span>${esc(p.name)}</span><span class="small">${p.bullet ? '<span class="bullet-icon" style="height:16px;width:8px"></span>' : ''}${p.arm ? esc(siteName(p.arm.site)) : ''}</span></li>`).join('')}</ul></div>`;
+    body = `<div class="teams">${col('red')}${col('blue')}</div><p class="small muted">Bullet icon = holding a bullet. A site name = what they've armed.</p>`;
   } else if (S.ghostTab === 'events') {
     body = `<div class="card">${feedList(st.events, st.startedAt)}</div>`;
   } else {
@@ -384,6 +399,7 @@ function viewOver(st) {
     <div class="teams">${col('red')}${col('blue')}</div>
     <h3>Replay</h3>
     ${siteGrid(sites, 0)}
+    ${siteKey()}
     <div class="spacer"></div>
     <button class="ghost" data-act="replay">${rp ? (rp.timer ? 'Pause' : 'Resume') : 'Play replay'}</button>
     <div class="spacer"></div>
@@ -523,7 +539,8 @@ function openSite(r) {
   ov.classList.add('solid');
   const label = { unclaimed: 'Unclaimed', red: 'Red', blue: 'Blue', locked: lock() }[r.state];
   ov.innerHTML = `<div class="sheet site-screen">
-    <div class="num">Site ${r.site}</div>
+    <div class="num">${esc(siteName(r.site))}</div>
+    ${hasName(r.site) ? `<div class="small muted">Site ${r.site}</div>` : ''}
     <div class="state ${r.state}">${label}</div>
     <p class="muted small">${r.state === 'locked' ? "Locked. You can still arm it, and trigger once it unlocks." : 'Hold to arm this site for your team.'}</p>
     <div class="hold-btn" id="hold">
@@ -583,7 +600,7 @@ async function finishHold() {
   const j = await act('holdEnd', { token: s.token }, true);
   if (S.site !== s) return;
   closeSite(true);
-  if (j) { buzz([60, 40, 160]); toast(`Site ${s.n} armed. Trigger it from anywhere.`, 'good'); }
+  if (j) { buzz([60, 40, 160]); toast(`${siteName(s.n)} armed. Trigger it from anywhere.`, 'good'); }
   else toast("Couldn't arm. Scan the code and try again.", 'error');
 }
 
@@ -693,6 +710,8 @@ document.addEventListener('click', async (e) => {
 });
 
 document.addEventListener('change', (e) => {
+  const sn = e.target.dataset && e.target.dataset.sitename;
+  if (sn && S.st?.isHost) return act('siteName', { site: Number(sn), name: e.target.value }, true);
   const k = e.target.dataset && e.target.dataset.set;
   if (!k || !S.st?.isHost) return;
   act('settings', { [k]: e.target.value }, true);

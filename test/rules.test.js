@@ -236,4 +236,21 @@ test('only the host can start; debug bots work', () => {
   assert.ok(g.sites[3].owner);
 });
 
+test('host can name sites; codes never change; names show in events', () => {
+  const g = new Game('1', 0);
+  const h = g.addPlayer('Host', { host: true }).secret;
+  const others = [1, 2, 3].map((i) => g.addPlayer('P' + i).secret);
+  assert.throws(() => g.handle(others[0], { type: 'siteName', site: 3, name: 'Kitchen' }, 0), /Only the host/);
+  g.handle(h, { type: 'siteName', site: 3, name: '  Kitchen  ' }, 0);
+  assert.strictEqual(g.viewFor(others[0], 0).siteNames[2], 'Kitchen');
+  g.handle(h, { type: 'start' }, 0);
+  assert.throws(() => g.handle(h, { type: 'siteName', site: 3, name: 'Den' }, 0), /locked/);
+  const r = g.handle(others[0], { type: 'scan', code: SITE_CODES[2] }, 0).reply;
+  assert.strictEqual(r.site, 3);
+  assert.ok(g.events.some((e) => /Kitchen/.test(e.text)));
+  g.handle(h, { type: 'end' }, 1);
+  g.handle(h, { type: 'again' }, 2);
+  assert.strictEqual(g.siteNames[2], 'Kitchen', 'names are kept for the next game');
+});
+
 console.log(`Rules: ✓ ${passed} checks passed`);

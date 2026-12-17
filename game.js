@@ -76,6 +76,7 @@ class Game {
     this.phase = 'lobby'; // lobby | running | over
     this.settings = { ...DEFAULTS };
     this.customWords = [];
+    this.siteNames = SITE_CODES.map(() => ''); // host-chosen names, e.g. "Kitchen"; kept between games
     this.players = new Map();
     this.sessions = new Map(); // secret -> player id
     this.hostId = null;
@@ -171,6 +172,13 @@ class Game {
   teamOf(team) { return [...this.players.values()].filter((p) => p.team === team); }
   alive(team) { return this.teamOf(team).filter((p) => p.alive); }
   tag(p) { return `${p.name} (${TEAM_NAMES[p.team]})`; }
+  label(n) { return this.siteNames[n - 1] || `Site ${n}`; }
+
+  setSiteName(n, name) {
+    n = Number(n);
+    if (!(n >= 1 && n <= SITE_CODES.length)) fail('No such site.');
+    this.siteNames[n - 1] = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 24);
+  }
 
   event(now, kind, text, pub, extra = {}) {
     const e = { id: this.nextEventId++, t: now - (this.startedAt || now), at: now, kind, text, pub, ...extra };
@@ -217,7 +225,7 @@ class Game {
     const s = found.site;
     const token = newSecret();
     p.view = { token, site: s.n, lastPing: now, holdStart: null };
-    this.event(now, 'look', `${this.tag(p)} scanned Site ${s.n}.`, false);
+    this.event(now, 'look', `${this.tag(p)} scanned ${this.label(s.n)}.`, false);
     const locked = now < s.lockedUntil;
     return { kind: 'site', token, site: s.n, state: locked ? 'locked' : (s.owner || 'unclaimed'), broadcast: 'private' };
   }
@@ -262,7 +270,7 @@ class Game {
     this.requireLiving(p);
     const replaced = p.arm && p.arm.site !== siteN ? p.arm.site : null;
     p.arm = { site: siteN, expiresAt: now + this.settings.armMin * 60000 };
-    this.event(now, 'arm', `${this.tag(p)} armed Site ${siteN}${replaced ? ` (dropping Site ${replaced})` : ''}.`, false);
+    this.event(now, 'arm', `${this.tag(p)} armed ${this.label(siteN)}${replaced ? ` (dropping ${this.label(replaced)})` : ''}.`, false);
   }
 
   trigger(p, now) {
@@ -270,13 +278,13 @@ class Game {
     if (!p.arm) fail('You have no armed site. Scan a site and hold to arm it.');
     if (now >= p.arm.expiresAt) { p.arm = null; fail('Your arm expired.'); }
     const s = this.sites[p.arm.site - 1];
-    if (now < s.lockedUntil) fail(`Site ${s.n} is locked. Try again when it unlocks.`);
+    if (now < s.lockedUntil) fail(`${this.label(s.n)} is locked. Try again when it unlocks.`);
     const before = s.owner;
     s.owner = p.team;
     s.lockedUntil = now + this.settings.lockSec * 1000;
     p.arm = null;
     const change = before === p.team ? 'kept' : before ? 'flipped' : 'claimed';
-    this.event(now, 'trigger', `${this.tag(p)} triggered Site ${s.n}: ${change} for ${TEAM_NAMES[p.team]}.`, false,
+    this.event(now, 'trigger', `${this.tag(p)} triggered ${this.label(s.n)}: ${change} for ${TEAM_NAMES[p.team]}.`, false,
       { site: s.n, owner: p.team });
     this.checkSweep(now);
   }
@@ -447,6 +455,11 @@ class Game {
         if (this.phase !== 'lobby') fail('Settings are locked once the game starts.');
         this.setSettings(a);
         return { broadcast: true };
+      case 'siteName':
+        this.hostOnly(p);
+        if (this.phase !== 'lobby') fail('Site names are locked once the game starts.');
+        this.setSiteName(a.site, a.name);
+        return { broadcast: true };
       case 'debug':
         this.hostOnly(p);
         if (this.phase !== 'lobby') fail('Debug mode can only change in the lobby.');
@@ -494,7 +507,7 @@ class Game {
       case 'botAct': {
         this.hostOnly(p);
         const r = this.botAct(a.bot, a.act, a.arg, now);
-        return { broadcast: true, message: r && r.kind === 'generator' ? `Bot generator scan: ${r.result}` : 'Done.' };
+        return { broadcast: true, message: r && r.kind === 'generator' ? `Bot generator scan: ${r.result}` : null };
       }
       default: fail('Unknown action.');
     }
@@ -508,6 +521,7 @@ class Game {
     const isHost = p.id === this.hostId;
     const base = {
       game: this.code, phase: this.phase, now, isHost, debug: this.debug,
+      siteNames: this.siteNames,
       me: { id: p.id, name: p.name, alive: p.alive },
       players: [...this.players.values()].map((q) => ({ id: q.id, name: q.name, alive: q.alive, bot: q.bot || undefined, host: q.id === this.hostId || undefined })),
     };

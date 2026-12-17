@@ -148,6 +148,9 @@ label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px
 .site-cell { aspect-ratio: 1; border-radius: 10px; display: grid; place-items: center; font: 900 26px var(--display); background: var(--card2); color: var(--muted); position: relative; transition: background .3s; }
 .site-cell.red { background: var(--red); color: #fff; }
 .site-cell.blue { background: var(--blue); color: #fff; }
+.site-cell { text-align: center; }
+.site-cell .nm { display: none; }
+.site-cell .nm-unused { position: absolute; top: 4px; left: 4px; right: 4px; font: 700 9px/1.1 -apple-system, sans-serif; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .85; }
 .site-cell .lk { position: absolute; bottom: 3px; right: 5px; font: 700 10px var(--mono); }
 .site-cell .lk svg { width: 12px; height: 12px; vertical-align: -2px; }
 .score-row { display: flex; gap: 8px; margin: 10px 0; }
