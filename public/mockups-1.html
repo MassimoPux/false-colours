@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>False Colours — design mock-ups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Stardos+Stencil:wght@400;700&family=Chakra+Petch:wght@400;600;700&family=Share+Tech+Mono&family=Cinzel:wght@600;800&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: #17131d; color: #eee; font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header.top { padding: 18px 16px 6px; text-align: center; }
+header.top h1 { margin: 0; font: 800 20px Cinzel, serif; letter-spacing: .12em; color: #cbb6ff; }
+header.top p { margin: 4px 0 0; color: #9a90ad; font-size: 13px; }
+nav { display: flex; gap: 6px; padding: 10px 12px; position: sticky; top: 0; z-index: 5; background: #17131d; }
+nav button { flex: 1; border: 1px solid #3a3150; background: #221b2d; color: #bdb3d1; border-radius: 10px; padding: 10px 4px; font: 600 13px inherit; font-family: inherit; }
+nav button.on { background: #7a55d6; color: #fff; border-color: #7a55d6; }
+.concept { display: none; }
+.concept.on { display: block; }
+.blurb { padding: 4px 18px 8px; color: #b9afcb; font-size: 14px; max-width: 640px; margin: 0 auto; }
+.blurb b { color: #fff; }
+.strip { display: flex; gap: 18px; overflow-x: auto; padding: 10px 18px 30px; scroll-snap-type: x mandatory; }
+.shot { flex: 0 0 auto; scroll-snap-align: center; text-align: center; }
+.shot .cap { color: #9a90ad; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+.phone { width: 300px; height: 620px; border-radius: 34px; overflow: hidden; position: relative; text-align: left; box-shadow: 0 0 0 7px #0b090e, 0 20px 50px rgba(0,0,0,.55); }
+.phone .scr { position: absolute; inset: 0; padding: 30px 16px 16px; overflow: hidden; }
+.swipe { text-align: center; color: #6f6782; font-size: 12px; margin-top: -18px; padding-bottom: 20px; }
+
+/* =========================================================
+   1. PURPLE CIPHER — ditto-ink paperwork and codebreaking
+   ========================================================= */
+.cipher .scr { background: #f2ead9; color: #4b2f97; font-family: "Special Elite", "Courier New", monospace;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.cipher .ink { color: #5a3cb0; text-shadow: 0 0 .6px rgba(90,60,176,.8), .4px .3px 1.2px rgba(120,90,210,.35); }
+.cipher .stencil { font-family: "Stardos Stencil", serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.cipher .hdr { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #5a3cb0; padding-bottom: 6px; }
+.cipher .hdr .file { font-size: 10px; letter-spacing: .15em; }
+.cipher .clock { font: 700 28px "Stardos Stencil", serif; letter-spacing: .08em; }
+.cipher .rule2 { border-bottom: 1px dashed #8b74cf; margin: 4px 0 10px; }
+.cipher .card { background: #fbf6ea; border: 1px solid #cfc1a3; padding: 10px 12px; margin: 10px 0; position: relative; box-shadow: 2px 3px 0 rgba(90,60,176,.12); }
+.cipher .card.index { background: #fbf6ea repeating-linear-gradient(#fbf6ea 0 21px, #d9d0ef 21px 22px); }
+.cipher .clip { position: absolute; top: -10px; right: 18px; width: 14px; height: 34px; border: 3px solid #9b9bab; border-radius: 8px; }
+.cipher .lbl { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #8a76c6; }
+.cipher .big { font: 700 30px "Stardos Stencil", serif; letter-spacing: .06em; line-height: 1; }
+.cipher .tag { display: inline-block; border: 2px solid currentColor; padding: 1px 7px; font: 700 11px "Stardos Stencil", serif; letter-spacing: .14em; transform: rotate(-3deg); }
+.cipher .btn { display: block; width: 100%; text-align: center; background: #5a3cb0; color: #f6efff; font: 700 20px "Stardos Stencil", serif; letter-spacing: .16em; padding: 12px; border-radius: 4px; box-shadow: inset 0 0 0 2px #f2ead9, inset 0 0 0 4px #5a3cb0; }
+.cipher .btn.alt { background: transparent; color: #5a3cb0; box-shadow: inset 0 0 0 2px #5a3cb0; font-size: 15px; padding: 9px; }
+.cipher .log { font-size: 12px; line-height: 1.55; }
+.cipher .log .t { color: #a090d6; margin-right: 6px; }
+.cipher .stamp { position: absolute; font: 700 22px "Stardos Stencil", serif; letter-spacing: .12em; border: 3px solid; padding: 2px 10px; border-radius: 4px; opacity: .85; mix-blend-mode: multiply; }
+.cipher .cell { display: inline-block; width: 20px; height: 22px; border: 1px solid #b8a8e3; text-align: center; line-height: 21px; margin: 0 1px 2px 0; font-size: 13px; }
+.cipher .bullet { display: inline-block; width: 9px; height: 22px; background: #5a3cb0; border-radius: 5px 5px 1px 1px; vertical-align: middle; margin-right: 8px; }
+.cipher .hold { width: 150px; height: 150px; border-radius: 50%; margin: 6px auto; border: 4px double #5a3cb0; display: grid; place-items: center; text-align: center; font: 700 16px "Stardos Stencil", serif; letter-spacing: .14em; color: #5a3cb0; position: relative; background: radial-gradient(#efe6ff, #fbf6ea 70%); }
+.cipher .hold svg { position: absolute; inset: -10px; width: 170px; height: 170px; transform: rotate(-90deg); }
+.cipher .env { background: #e3d3ae; border: 1px solid #c2ad7f; padding: 14px; position: relative; margin-top: 14px; }
+.cipher .env .flap { position: absolute; left: 0; right: 0; top: -1px; height: 60px; background: linear-gradient(to bottom right, transparent 49.5%, #cdb98b 50%) left/50% 100% no-repeat, linear-gradient(to bottom left, transparent 49.5%, #cdb98b 50%) right/50% 100% no-repeat; opacity: .7; }
+.cipher .msg { background: #fbf6ea; padding: 14px 12px; margin-top: 46px; border: 1px solid #d6c9aa; position: relative; }
+
+/* =========================================================
+   2. ULTRAVIOLET SITUATION ROOM — glowing bunker displays
+   ========================================================= */
+.uv .scr { background: radial-gradient(120% 70% at 50% 0%, #2a1550 0%, #0d0719 60%); color: #e4d9ff; font-family: "Chakra Petch", sans-serif;
+  background-image: linear-gradient(rgba(166,107,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(166,107,255,.07) 1px, transparent 1px), radial-gradient(120% 70% at 50% 0%, #2a1550 0%, #0d0719 60%);
+  background-size: 22px 22px, 22px 22px, auto; }
+.uv .mono { font-family: "Share Tech Mono", monospace; }
+.uv .glow { color: #c89bff; text-shadow: 0 0 8px rgba(176,110,255,.8); }
+.uv .mag { color: #ff6ee0; text-shadow: 0 0 8px rgba(255,80,220,.7); }
+.uv .bar { display: flex; justify-content: space-between; align-items: center; font: 12px "Share Tech Mono", monospace; color: #9d86d6; letter-spacing: .1em; }
+.uv .flaps { display: flex; gap: 3px; margin: 6px 0 4px; }
+.uv .flaps span { background: #1c1033; border: 1px solid #3c2670; border-radius: 4px; width: 34px; height: 46px; display: grid; place-items: center; font: 700 30px "Share Tech Mono", monospace; color: #f1e8ff; position: relative; box-shadow: inset 0 -2px 0 rgba(0,0,0,.4); }
+.uv .flaps span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #0d0719; }
+.uv .flaps i { font: 700 28px "Share Tech Mono", monospace; color: #8f6fe0; align-self: center; font-style: normal; }
+.uv .panel { border: 1px solid #4a2d8a; background: linear-gradient(180deg, rgba(58,30,110,.55), rgba(20,10,40,.7)); border-radius: 6px; padding: 10px 12px; margin: 10px 0; position: relative; box-shadow: 0 0 18px rgba(140,80,255,.15), inset 0 0 20px rgba(140,80,255,.08); }
+.uv .panel::before, .uv .panel::after { content: ""; position: absolute; width: 10px; height: 10px; border: 2px solid #b07cff; }
+.uv .panel::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+.uv .panel::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+.uv .lbl { font: 11px "Share Tech Mono", monospace; letter-spacing: .16em; color: #9d86d6; text-transform: uppercase; }
+.uv .big { font: 700 30px "Chakra Petch", sans-serif; letter-spacing: .06em; line-height: 1.05; }
+.uv .pill { display: inline-block; font: 11px "Share Tech Mono", monospace; letter-spacing: .12em; padding: 2px 8px; border-radius: 3px; border: 1px solid #7dff9a; color: #7dff9a; }
+.uv .pill.lk { border-color: #ff6ee0; color: #ff6ee0; }
+.uv .btn { display: block; text-align: center; padding: 12px; border-radius: 6px; font: 700 18px "Chakra Petch", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #12071f; background: linear-gradient(90deg, #a66bff, #ff6ee0); box-shadow: 0 0 22px rgba(190,100,255,.55); }
+.uv .btn.alt { background: transparent; color: #c89bff; border: 1px solid #7a4fd0; box-shadow: none; font-size: 14px; padding: 9px; }
+.uv .log { font: 12px/1.6 "Share Tech Mono", monospace; color: #bfaee8; }
+.uv .log .t { color: #6f58a8; margin-right: 6px; }
+.uv .scope { width: 190px; height: 190px; margin: 8px auto; border-radius: 50%; position: relative; display: grid; place-items: center;
+  background: repeating-radial-gradient(circle, transparent 0 28px, rgba(166,107,255,.25) 28px 29px), conic-gradient(from 0deg, rgba(255,110,224,.0) 0 300deg, rgba(255,110,224,.35) 360deg); border: 1px solid #6b44c2; }
+.uv .scope::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#6b44c2, #6b44c2) center/1px 100% no-repeat, linear-gradient(#6b44c2, #6b44c2) center/100% 1px no-repeat; opacity: .6; }
+.uv .core { width: 96px; height: 96px; border-radius: 12px; display: grid; place-items: center; font: 700 22px "Chakra Petch"; letter-spacing: .12em; z-index: 1; }
+.uv .hold { width: 130px; height: 130px; border-radius: 50%; margin: 4px auto; display: grid; place-items: center; font: 700 15px "Chakra Petch"; letter-spacing: .2em; color: #e9d9ff; border: 2px solid #a66bff; box-shadow: 0 0 20px rgba(166,107,255,.5), inset 0 0 20px rgba(166,107,255,.3); position: relative; }
+.uv .hold svg { position: absolute; inset: -9px; width: 148px; height: 148px; transform: rotate(-90deg); }
+.uv .term { font: 13px/1.7 "Share Tech Mono", monospace; color: #b8a3ec; }
+.uv .cursor { display: inline-block; width: 8px; height: 14px; background: #c89bff; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* =========================================================
+   3. ROYAL COMMAND TENT — purple felt, gold braid, wax seals
+   ========================================================= */
+.royal .scr { color: #f3e6c6; font-family: "Cormorant Garamond", Georgia, serif; font-size: 16px;
+  background: radial-gradient(120% 80% at 50% 10%, #4a2470 0%, #2a1240 55%, #1a0a29 100%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 0 0 0 0 0 .2 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 80% at 50% 10%, #4a2470 0%, #2a1240 55%, #1a0a29 100%); }
+.royal .cz { font-family: Cinzel, serif; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.royal .gold { color: #e2c172; }
+.royal .braid { height: 6px; margin: 8px 0; background: repeating-linear-gradient(45deg, #e2c172 0 4px, #9b7a2e 4px 8px); border-radius: 3px; opacity: .9; }
+.royal .hdr { text-align: center; }
+.royal .hdr .clock { font: 800 30px Cinzel, serif; color: #e2c172; letter-spacing: .1em; }
+.royal .parch { background: #efe2c3; color: #3b1f55; border-radius: 3px; padding: 11px 13px; margin: 10px 0; position: relative; box-shadow: 0 6px 14px rgba(0,0,0,.4); background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,.4), transparent 50%), radial-gradient(circle at 80% 90%, rgba(150,110,50,.18), transparent 60%); }
+.royal .lbl { font: 600 11px Cinzel, serif; letter-spacing: .2em; text-transform: uppercase; color: #8b6a9e; }
+.royal .big { font: 800 27px Cinzel, serif; letter-spacing: .06em; color: #3b1f55; line-height: 1.05; }
+.royal .btn { display: block; text-align: center; padding: 12px; border-radius: 4px; font: 800 17px Cinzel, serif; letter-spacing: .2em; color: #2a1240; background: linear-gradient(#f0d58c, #c99a3a); box-shadow: 0 0 0 2px #2a1240, 0 0 0 3px #e2c172, 0 6px 12px rgba(0,0,0,.4); }
+.royal .btn.alt { background: transparent; color: #e2c172; box-shadow: inset 0 0 0 1px #e2c172; font-size: 14px; padding: 9px; }
+.royal .seal { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #a467d8, #5c2a8c 60%, #3c1563); display: grid; place-items: center; color: #e9d6ff; font: 800 20px Cinzel, serif; box-shadow: 0 3px 6px rgba(0,0,0,.45), inset 0 0 0 4px rgba(255,255,255,.08); }
+.royal .log { font-size: 15px; line-height: 1.45; }
+.royal .log .t { font: 600 11px Cinzel, serif; color: #b89bd0; margin-right: 6px; }
+.royal .banner { width: 150px; height: 190px; margin: 10px auto 0; position: relative; display: grid; place-items: center; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); font: 800 26px Cinzel, serif; letter-spacing: .1em; color: #fff; }
+.royal .pole { width: 180px; height: 8px; margin: 0 auto; background: linear-gradient(#f0d58c, #9b7a2e); border-radius: 4px; }
+.royal .hold { width: 128px; height: 128px; border-radius: 50%; margin: 4px auto; display: grid; place-items: center; text-align: center; font: 800 14px Cinzel, serif; letter-spacing: .16em; color: #e9d6ff; background: radial-gradient(circle at 35% 30%, #8d52c4, #4d1f78 65%, #34114f); box-shadow: 0 6px 14px rgba(0,0,0,.5), inset 0 0 0 6px rgba(255,255,255,.06); position: relative; }
+.royal .hold svg { position: absolute; inset: -9px; width: 146px; height: 146px; transform: rotate(-90deg); }
+.royal .scroll { background: #efe2c3; color: #3b1f55; padding: 18px 16px; margin: 12px 4px; border-radius: 4px; position: relative; text-align: center; box-shadow: 0 8px 18px rgba(0,0,0,.45); }
+.royal .scroll::before, .royal .scroll::after { content: ""; position: absolute; left: -8px; right: -8px; height: 14px; border-radius: 7px; background: linear-gradient(#d9c69c, #b39a63); }
+.royal .scroll::before { top: -8px; } .royal .scroll::after { bottom: -8px; }
+
+/* team colours, shared */
+.r { background: #d6413a; } .b { background: #2f6fd0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>False Colours</h1>
+  <p>Three design directions. Swipe sideways to see each screen.</p>
+</header>
+<nav>
+  <button class="on" data-c="cipher">Purple Cipher</button>
+  <button data-c="uv">Ultraviolet</button>
+  <button data-c="royal">Royal Command</button>
+</nav>
+
+<!-- ============ 1. PURPLE CIPHER ============ -->
+<section class="concept on" id="cipher">
+  <p class="blurb"><b>Purple Cipher.</b> Orders and memos printed in violet ditto ink on cream paper. Rubber stamps, carbon copies and cipher grids. Colourful through ink, not glow.</p>
+  <div class="strip">
+    <div class="shot"><div class="cap">Home</div>
+      <div class="phone cipher"><div class="scr ink">
+        <div class="hdr"><div><div class="file">OPERATIONS ORDER · FILE 1833</div><div class="clock">24:17</div></div><div class="file" style="text-align:right">SCORE CHECK<br>RED 112 · BLUE 98</div></div>
+        <div class="rule2"></div>
+        <div class="card index"><div class="clip"></div>
+          <div class="lbl">Armed</div>
+          <div class="big">LAUNDRY</div>
+          <div style="font-size:11px;margin:2px 0 8px">Site 3 &nbsp;·&nbsp; expires 2:31 &nbsp; <span class="tag">OPEN</span></div>
+          <div class="btn">TRIGGER</div>
+        </div>
+        <div class="card"><span class="bullet"></span>ONE ROUND ISSUED <span style="float:right" class="tag" >FIRE</span></div>
+        <div class="btn alt">▣ SCAN A SITE</div>
+        <div class="lbl" style="margin-top:12px">Dispatches</div>
+        <div class="log"><div><span class="t">21:40</span>☒ JONO was eliminated.</div><div><span class="t">18:02</span>Score check: Red 112, Blue 98.</div><div><span class="t">15:55</span>☒ AMELIA was eliminated.</div></div>
+      </div></div></div>
+
+    <div class="shot"><div class="cap">Site scanned</div>
+      <div class="phone cipher"><div class="scr ink" style="text-align:center">
+        <div class="lbl">Intercept · Site 3</div>
+        <div class="big" style="font-size:36px;margin:2px 0 8px">LAUNDRY</div>
+        <div class="card" style="height:150px;display:grid;place-items:center;overflow:hidden">
+          <div style="font-size:11px;letter-spacing:.2em;color:#8a76c6">CURRENT HOLDER</div>
+          <div class="stamp" style="color:#c8372d;transform:rotate(-8deg);position:static;font-size:40px">RED</div>
+          <div style="font-size:10px;color:#a090d6">decoded 17:32:08</div>
+        </div>
+        <div class="hold"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#5a3cb0" stroke-width="5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="35" stroke-linecap="round"/></svg>HOLD<br>TO ARM</div>
+        <div style="height:3px;background:#d6cdee;margin:12px 40px 4px"><div style="height:100%;width:70%;background:#5a3cb0"></div></div>
+        <div style="font-size:10px;color:#8a76c6">Closes if untouched</div>
+      </div></div></div>
+
+    <div class="shot"><div class="cap">Briefing</div>
+      <div class="phone cipher"><div class="scr ink">
+        <div class="lbl" style="text-align:center">Eyes only</div>
+        <div class="env"><div class="flap"></div>
+          <div class="msg">
+            <div class="stamp" style="color:#5a3cb0;top:-16px;right:-6px;transform:rotate(9deg);font-size:14px;background:#fbf6ea">TOP SECRET</div>
+            <div style="font-size:12px">TO: AGENT M.<br>RE: ALLEGIANCE</div>
+            <div class="rule2" style="margin:8px 0"></div>
+            <div style="font-size:12px">YOU SERVE</div>
+            <div class="stencil" style="font-size:44px;color:#fff;background:#c8372d;text-align:center;margin:4px 0 10px;padding:4px 0">RED</div>
+            <div style="font-size:12px">WATCHWORD</div>
+            <div style="margin:4px 0 8px"><span class="cell">O</span><span class="cell">N</span><span class="cell">Y</span><span class="cell">X</span></div>
+            <div style="font-size:11px;line-height:1.5">Memorise and destroy. This message will not be shown again.</div>
+          </div>
+        </div>
+        <div style="height:14px"></div>
+        <div class="btn">UNDERSTOOD</div>
+      </div></div></div>
+
+    <div class="shot"><div class="cap">Eliminated</div>
+      <div class="phone cipher"><div class="scr ink" style="text-align:center">
+        <div class="card" style="margin-top:40px;padding:22px 14px;height:260px">
+          <div class="lbl">Personnel file</div>
+          <div class="big" style="margin:8px 0">MASSIMO</div>
+          <div style="font-size:12px;line-height:1.7">Status: ———<br>Last seen: Garage<br>Bullet: none</div>
+          <div class="stamp" style="color:#c8372d;top:110px;left:40px;transform:rotate(-14deg);font-size:46px">K.I.A.</div>
+        </div>
+        <div class="btn">ENTER GHOST MODE</div>
+      </div></div></div>
+  </div>
+  <div class="swipe">← swipe →</div>
+</section>
+
+<!-- ============ 2. ULTRAVIOLET ============ -->
+<section class="concept" id="uv">
+  <p class="blurb"><b>Ultraviolet Situation Room.</b> A Cold War bunker lit in violet: split-flap boards, radar scopes, glowing readouts. The most vivid and modern-feeling.</p>
+  <div class="strip">
+    <div class="shot"><div class="cap">Home</div>
+      <div class="phone uv"><div class="scr">
+        <div class="bar"><span>OPS 1833</span><span class="glow">● LIVE</span></div>
+        <div class="flaps"><span>2</span><span>4</span><i>:</i><span>1</span><span>7</span></div>
+        <div class="bar"><span>SCORE CHK  R 112 / B 098</span><span>NEXT 01:44</span></div>
+        <div class="panel">
+          <div class="lbl">Armed target</div>
+          <div class="big glow">LAUNDRY</div>
+          <div class="mono" style="font-size:11px;color:#9d86d6;margin:4px 0 10px">SITE 03 · EXPIRES 02:31 &nbsp;<span class="pill">OPEN</span></div>
+          <div class="btn">Trigger</div>
+        </div>
+        <div class="panel" style="display:flex;justify-content:space-between;align-items:center"><span class="lbl" style="color:#e4d9ff">◆ 1 round loaded</span><span class="pill lk">FIRE</span></div>
+        <div class="btn alt">⌖ Scan site</div>
+        <div class="lbl" style="margin-top:12px">Comms feed</div>
+        <div class="log"><div><span class="t">21:40</span><span class="mag">KIA</span> JONO</div><div><span class="t">18:02</span>SCORE R112 B098</div><div><span class="t">15:55</span><span class="mag">KIA</span> AMELIA</div></div>
+      </div></div></div>
+
+    <div class="shot"><div class="cap">Site scanned</div>
+      <div class="phone uv"><div class="scr" style="text-align:center">
+        <div class="bar"><span>SITE 03</span><span>SIGNAL ACQUIRED</span></div>
+        <div class="big glow" style="margin-top:6px">LAUNDRY</div>
+        <div class="scope"><div class="core b" style="box-shadow:0 0 30px #2f6fd0">BLUE</div></div>
+        <div class="hold"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#ff6ee0" stroke-width="4" pathLength="100" stroke-dasharray="100" stroke-dashoffset="40" stroke-linecap="round"/></svg>HOLD</div>
+        <div style="height:2px;background:#2b1950;margin:14px 50px 4px"><div style="height:100%;width:70%;background:#c89bff;box-shadow:0 0 6px #c89bff"></div></div>
+        <div class="mono" style="font-size:10px;color:#6f58a8">LINK DROPS IF IDLE</div>
+      </div></div></div>
+
+    <div class="shot"><div class="cap">Locked site</div>
+      <div class="phone uv"><div class="scr" style="text-align:center">
+        <div class="bar"><span>SITE 07</span><span class="mag">ENCRYPTED</span></div>
+        <div class="big glow" style="margin-top:6px">BACK DECK</div>
+        <div class="scope" style="filter:hue-rotate(20deg)"><div class="core" style="background:#1c1033;border:1px solid #ff6ee0;color:#ff6ee0;font-size:40px">⊘</div></div>
+        <div class="term" style="margin:6px 10px">&gt; SIGNAL SCRAMBLED<br>&gt; YOU MAY STILL ARM<span class="cursor"></span></div>
+        <div class="hold" style="width:100px;height:100px;font-size:13px">HOLD</div>
+      </div></div></div>
+
+    <div class="shot"><div class="cap">Briefing</div>
+      <div class="phone uv"><div class="scr">
+        <div class="term">&gt; AUTH ......... OK<br>&gt; CLEARANCE .... GRANTED<br>&gt; DECRYPTING ORDERS<span class="cursor"></span></div>
+        <div class="panel" style="text-align:center;margin-top:18px">
+          <div class="lbl">Allegiance</div>
+          <div class="core r" style="margin:10px auto;width:150px;height:110px;font-size:40px;box-shadow:0 0 34px #d6413a">RED</div>
+          <div class="lbl">Watchword</div>
+          <div class="big mag" style="margin:6px 0 4px;font-size:36px;letter-spacing:.2em">ONYX</div>
+          <div class="mono" style="font-size:11px;color:#9d86d6">FILE WILL SELF-ERASE</div>
+        </div>
+        <div class="btn" style="margin-top:14px">Acknowledge</div>
+      </div></div></div>
+  </div>
+  <div class="swipe">← swipe →</div>
+</section>
+
+<!-- ============ 3. ROYAL COMMAND ============ -->
+<section class="concept" id="royal">
+  <p class="blurb"><b>Royal Command Tent.</b> Imperial purple felt, gold braid and brass, parchment orders under wax seals. A grand historic-campaign feel.</p>
+  <div class="strip">
+    <div class="shot"><div class="cap">Home</div>
+      <div class="phone royal"><div class="scr">
+        <div class="hdr"><div class="lbl" style="color:#b89bd0">Campaign 1833</div><div class="clock">24:17</div><div style="font-size:13px;font-style:italic;color:#cdb8e0">Last tally · Red 112 · Blue 98</div></div>
+        <div class="braid"></div>
+        <div class="parch">
+          <div class="lbl">Your marked position</div>
+          <div class="big">The Laundry</div>
+          <div style="font-size:14px;font-style:italic;margin:2px 0 10px">Site III · orders lapse in 2:31 · <b>unguarded</b></div>
+          <div class="btn">Advance</div>
+        </div>
+        <div class="parch" style="display:flex;align-items:center;gap:10px;padding:8px 12px"><div class="seal" style="width:34px;height:34px;font-size:13px">I</div><span style="flex:1">One musket ball</span><b class="cz" style="font-size:12px;color:#8c2a2a">Fire</b></div>
+        <div class="btn alt">Survey a site</div>
+        <div class="lbl" style="margin-top:12px;color:#b89bd0">Heralds report</div>
+        <div class="log"><div><span class="t">XXI</span>Jono has fallen.</div><div><span class="t">XVIII</span>The tally: Red 112, Blue 98.</div><div><span class="t">XV</span>Amelia has fallen.</div></div>
+      </div></div></div>
+
+    <div class="shot"><div class="cap">Site scanned</div>
+      <div class="phone royal"><div class="scr" style="text-align:center">
+        <div class="lbl" style="color:#b89bd0">Site III</div>
+        <div class="cz gold" style="font-size:26px">The Laundry</div>
+        <div class="banner b">BLUE</div>
+        <div class="pole"></div>
+        <div style="font-style:italic;color:#cdb8e0;margin:10px 0 4px">Hold to plant your colours</div>
+        <div class="hold"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e2c172" stroke-width="4" pathLength="100" stroke-dasharray="100" stroke-dashoffset="30" stroke-linecap="round"/></svg>HOLD</div>
+      </div></div></div>
+
+    <div class="shot"><div class="cap">Briefing</div>
+      <div class="phone royal"><div class="scr" style="text-align:center">
+        <div class="lbl" style="color:#b89bd0;margin-top:6px">By order of the crown</div>
+        <div class="scroll">
+          <div style="font-style:italic">You are sworn to the house of</div>
+          <div class="cz" style="font-size:42px;color:#b52f2a;margin:6px 0">Red</div>
+          <div class="braid" style="margin:10px 30px"></div>
+          <div style="font-style:italic">Your watchword is</div>
+          <div class="cz" style="font-size:30px;margin:4px 0 10px">Onyx</div>
+          <div style="font-size:13px">Commit it to memory. This scroll will burn.</div>
+        </div>
+        <div class="seal" style="margin:-10px auto 16px;position:relative;z-index:2">FC</div>
+        <div class="btn">I so swear</div>
+      </div></div></div>
+
+    <div class="shot"><div class="cap">Ghost Mode</div>
+      <div class="phone royal"><div class="scr">
+        <div class="hdr"><div class="cz gold" style="font-size:20px">The Fallen</div><div style="font-style:italic;color:#cdb8e0;font-size:13px">Watch. Say nothing to the living.</div></div>
+        <div class="braid"></div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0">
+          <div class="r" style="aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:800 18px Cinzel">I</div>
+          <div class="b" style="aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:800 18px Cinzel">II</div>
+          <div class="b" style="aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:800 18px Cinzel">III</div>
+          <div style="aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:800 18px Cinzel;background:#3b1f55;color:#8b6a9e">IV</div>
+          <div class="r" style="aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:800 18px Cinzel">V</div>
+          <div class="r" style="aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:800 18px Cinzel">VI</div>
+          <div style="aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:800 18px Cinzel;background:#3b1f55;color:#8b6a9e">VII</div>
+          <div class="b" style="aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:800 18px Cinzel">VIII</div>
+          <div class="r" style="aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:800 18px Cinzel">IX</div>
+          <div class="b" style="aspect-ratio:1;border-radius:4px;display:grid;place-items:center;font:800 18px Cinzel">X</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <div class="parch" style="flex:1;text-align:center"><div class="lbl">Red</div><div class="big" style="color:#b52f2a">131</div></div>
+          <div class="parch" style="flex:1;text-align:center"><div class="lbl">Blue</div><div class="big" style="color:#2f5fae">117</div></div>
+        </div>
+        <div class="parch" style="font-size:14px"><b>Ghost council</b><br><i>Ella:</i> Sam is definitely blue<br><i>Jono:</i> he's bluffing, watch the deck</div>
+      </div></div></div>
+  </div>
+  <div class="swipe">← swipe →</div>
+</section>
+
+<script>
+document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.concept').forEach((s) => s.classList.toggle('on', s.id === b.dataset.c));
+  window.scrollTo({ top: 0 });
+}));
+</script>
+</body>
+</html>
