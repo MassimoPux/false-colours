@@ -151,7 +151,7 @@ function render() {
   const st = S.st;
   let html;
   if (!S.sess) html = viewStart();
-  else if (!st) html = `<div class="title">${flag()}<p class="muted">Connecting…</p></div>`;
+  else if (!st) html = `<div class="title"><p class="muted">Setting up the board…</p></div>`;
   else if (st.phase === 'lobby') html = viewLobby(st);
   else if (st.phase === 'over') html = viewOver(st);
   else if (st.ghost) html = viewGhost(st);
@@ -171,7 +171,7 @@ function viewStart() {
   const m = location.pathname.match(/\/join\/(\d{4})/);
   const code = m ? m[1] : '';
   return `
-  <div class="title">${flag()}<h1>False Colours</h1><div class="tag">Hold the house · Trust no one</div></div>
+  <div class="title"><div class="box"><div class="tokens"><span style="background:var(--red)"></span><span style="background:var(--token)"></span><span style="background:var(--blue)"></span></div><h1>False Colours</h1><div class="tag">Hold the house · Trust no one</div></div></div>
   <div class="card">
     <h2>Join a game</h2>
     <form id="join-form">
@@ -196,9 +196,8 @@ function viewLobby(st) {
   const players = st.players.map((p) => `<li><span>${esc(p.name)}${p.host ? ' <span class="chip on">host</span>' : ''}${p.bot ? ' <span class="chip">bot</span>' : ''}</span>${
     st.isHost && !p.host ? `<button class="small ghost" data-act="kick" data-id="${p.id}">Remove</button>` : ''}</li>`).join('');
   return `
-  <div class="title" style="padding-top:10px">${flag()}<h2 style="margin-top:6px">False Colours</h2></div>
-  <div class="card center">
-    <div class="small muted">Game code</div>
+  <div class="card center" style="margin-top:12px">
+    <div class="lbl">False Colours · game code</div>
     <div class="code">${esc(st.game)}</div>
     <div class="invite-qr" id="invite"></div>
     <div class="small muted">Scan to join, or enter the code</div>
@@ -227,7 +226,7 @@ function viewLobby(st) {
   </div>
   ${st.isHost ? `
   <div class="card">
-    <div class="row"><span>Debug mode <span class="small muted">(test alone with bots)</span></span>
+    <div class="row"><span><b>Debug mode</b> <span class="small muted">(test alone with bots)</span></span>
       <button class="small ${st.debug ? '' : 'ghost'}" style="flex:0 0 auto" data-act="debug">${st.debug ? 'On' : 'Off'}</button></div>
     ${st.debug ? '<div class="spacer"></div><button class="ghost" data-act="addBot">Add a bot</button>' : ''}
   </div>
@@ -253,12 +252,19 @@ function drawInvite() {
 
 function viewBriefing(st) {
   return `<div class="brief">
-    <div class="small muted" style="letter-spacing:.2em;text-transform:uppercase">Your orders</div>
-    <div class="swatch ${st.me.team}">${TEAM[st.me.team]}</div>
-    <div class="small muted" style="letter-spacing:.2em;text-transform:uppercase">Your watchword</div>
-    <div class="word">${esc(st.me.codeword)}</div>
+    <h2 style="color:#fff;text-shadow:0 3px 0 var(--ink)">Your secret card</h2>
+    <div class="deck">
+      <div class="playing-card back"></div>
+      <div class="playing-card face">
+        <div class="lbl">Allegiance</div>
+        <div class="team ${st.me.team}">${TEAM[st.me.team]}</div>
+        <div class="lbl">Watchword</div>
+        <div class="word">${esc(st.me.codeword)}</div>
+        <div class="small muted">Keep this card secret</div>
+      </div>
+    </div>
     <div class="card" style="text-align:left">
-      <p><b>Memorise both.</b> Once you tap the button they're gone for good. Nobody can ever see your team on your phone, not even you.</p>
+      <p><b>Memorise both.</b> Once you tap the button the card goes back in the box for good. Nobody can ever see your team on your phone, not even you.</p>
       <p class="small muted">Slip your watchword into conversation without making it obvious, and watch for a reaction. Anyone can repeat a word they've overheard.</p>
     </div>
     <div class="spacer"></div>
@@ -284,27 +290,27 @@ function feedList(feed, start) {
 function viewHome(st) {
   const a = st.me.arm;
   const armedCard = a ? `
-    <div class="card brass armed">
-      <div class="small muted">Armed</div>
-      <div class="site-n">${esc(siteName(a.site))}</div>
-      ${hasName(a.site) ? `<div class="small muted">Site ${a.site}</div>` : ''}
-      <div class="status">
+    <div class="card brass">
+      <div class="lbl">Your move</div>
+      <div class="move">
+        <div class="token">${a.site}</div>
+        <div style="flex:1"><div class="site-n">${esc(siteName(a.site))}</div>
+          <div class="small muted">Armed · expires in ${cd(a.expiresAt)}</div></div>
         ${a.locked ? `<span class="chip warn">${lock()} Locked</span>` : '<span class="chip on">Open</span>'}
-        <span class="small muted">Arm expires in ${cd(a.expiresAt)}</span>
       </div>
       <button class="big" data-act="trigger"${a.locked ? ' disabled' : ''}>${a.locked ? 'Locked' : 'Trigger'}</button>
     </div>` : `
-    <div class="card armed"><div class="small muted">Nothing armed</div>
+    <div class="card"><div class="lbl">Your move</div>
       <p>Scan a site and hold for 5 seconds to arm it. Then trigger it from anywhere.</p></div>`;
   const bulletCard = st.me.bullet
-    ? `<div class="card"><div class="row"><span><span class="bullet-icon"></span><b>You have a bullet</b></span>
+    ? `<div class="card"><div class="row"><div class="token gold" style="flex:0 0 auto"><span class="bullet-icon" style="margin:0"></span></div><b>Bullet token</b>
         <button class="danger small" style="flex:0 0 auto" data-act="shoot">Shoot</button></div></div>`
-    : `<div class="card"><span class="muted small">No bullet. Find the generator: it makes a new one every so often.</span></div>`;
+    : `<div class="card"><div class="row"><div class="token sm" style="flex:0 0 auto;background:#d8c9a4;box-shadow:0 0 0 2px #b9a47a"></div><span class="muted small">No bullet. Find the generator: it makes a new one every so often.</span></div></div>`;
   const players = st.players.map((p) => `<li class="${p.alive ? '' : 'dead'}"><span>${esc(p.name)}${p.id === st.me.id ? ' <span class="chip">you</span>' : ''}</span></li>`).join('');
   return `${topbar(st)}
   ${armedCard}
   ${bulletCard}
-  <button class="big" data-act="scan">Scan</button>
+  <button class="big" data-act="scan">Scan a site</button>
   ${st.bots ? debugPanel(st) : st.debug && st.isHost ? debugPanel(st) : ''}
   <h3>Announcements</h3>
   <div class="card">${feedList(st.feed, st.startedAt)}</div>
@@ -319,7 +325,7 @@ function debugPanel(st) {
   const sites = Array.from({ length: 10 }, (_, i) => `<button class="small ghost" data-act="dscan" data-site="${i + 1}" title="${esc(siteName(i + 1))}">${i + 1}</button>`).join(' ');
   const targets = (st.players || []).filter((p) => p.alive);
   const bots = (st.bots || []).map((b) => `
-    <div class="card" style="background:var(--card2)">
+    <div class="card white">
       <b>${esc(b.name)}</b> ${b.alive ? '' : '<span class="chip">out</span>'} ${b.bullet ? '<span class="chip on">bullet</span>' : ''} ${b.arm ? `<span class="chip">armed ${esc(siteName(b.arm))}</span>` : ''}
       ${b.alive ? `<div class="row" style="margin-top:8px">
         <select data-botsite="${b.id}">${Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">${esc(siteName(i + 1))}</option>`).join('')}</select>
@@ -339,17 +345,14 @@ function debugPanel(st) {
   </div>`;
 }
 
-function siteGrid(sites, t) {
-  return `<div class="site-grid">${sites.map((s) => {
+// The game board: one space per site, with its number token and name.
+// `here` highlights one space without showing any colours (site screen).
+function siteBoard(sites, t, here = 0) {
+  return `<div class="card"><div class="board">${sites.map((s) => {
     const locked = s.lockedUntil && s.lockedUntil > t;
-    return `<div class="site-cell ${s.owner || ''}">${s.n}${hasName(s.n) ? `<span class="nm">${esc(siteName(s.n))}</span>` : ''}${locked ? `<span class="lk">${lock()} <span data-cd="${s.lockedUntil}">${mmss(s.lockedUntil - t)}</span></span>` : ''}</div>`;
-  }).join('')}</div>`;
-}
-
-// A list of named sites under the board, since names don't fit in the squares.
-function siteKey() {
-  const named = (S.st.siteNames || []).map((nm, i) => nm ? `<b>${i + 1}</b> ${esc(nm)}` : '').filter(Boolean);
-  return named.length ? `<p class="small muted" style="margin-top:8px">${named.join(' · ')}</p>` : '';
+    const cls = here ? (s.n === here ? 'here' : '') : (s.owner || '');
+    return `<div class="space ${cls}"><span class="n">${s.n}</span>${esc(siteName(s.n))}${locked ? `<span class="lk">${lock()} <span data-cd="${s.lockedUntil}">${mmss(s.lockedUntil - t)}</span></span>` : ''}</div>`;
+  }).join('')}</div></div>`;
 }
 
 function viewGhost(st) {
@@ -360,11 +363,10 @@ function viewGhost(st) {
     body = `
       <div class="score-row"><div class="r">Red<b>${st.scores.red}</b></div><div class="b">Blue<b>${st.scores.blue}</b></div></div>
       ${st.hold ? `<div class="hold-banner">${TEAM[st.hold.team]} holds ${st.settings.territoryTarget}+ sites. Wins in ${cd(st.hold.endsAt)}</div>` : ''}
-      ${siteGrid(st.sites, t)}
-      ${siteKey()}
+      ${siteBoard(st.sites, t)}
       <p class="small muted">Generator: ${st.generatorReadyAt <= t ? 'bullet waiting' : `next bullet in ${cd(st.generatorReadyAt)}`} · Points target ${st.settings.pointsTarget}</p>`;
   } else if (S.ghostTab === 'players') {
-    const col = (team) => `<div class="col ${team}"><h2>${TEAM[team]}</h2><div class="w">Watchword: <b>${esc(st.codewords[team])}</b></div>
+    const col = (team) => `<div class="card ${team}"><h2>${TEAM[team]}</h2><div class="w">Watchword: <b>${esc(st.codewords[team])}</b></div>
       <ul class="players">${st.teams.filter((p) => p.team === team).map((p) => `<li class="${p.alive ? '' : 'dead'}"><span>${esc(p.name)}</span><span class="small">${p.bullet ? '<span class="bullet-icon" style="height:16px;width:8px"></span>' : ''}${p.arm ? esc(siteName(p.arm.site)) : ''}</span></li>`).join('')}</ul></div>`;
     body = `<div class="teams">${col('red')}${col('blue')}</div><p class="small muted">Bullet icon = holding a bullet. A site name = what they've armed.</p>`;
   } else if (S.ghostTab === 'events') {
@@ -373,14 +375,14 @@ function viewGhost(st) {
     body = `<div class="card chat">${st.chat.length ? st.chat.map((m) => `<div class="msg"><span class="dot ${m.team}"></span><b>${esc(m.name)}</b> ${esc(m.text)}</div>`).join('') : '<p class="muted small">No messages yet. Only other ghosts can read this.</p>'}</div>
       <form id="chat-form" class="row"><input id="chat-input" maxlength="200" placeholder="Say something to the ghosts" autocomplete="off"><button style="flex:0 0 auto;width:auto">Send</button></form>`;
   }
-  return `<div class="ghost-head"><h2>☠ Ghost Mode</h2><div class="clock" style="font:900 26px var(--display)">${cd(st.endsAt)}</div>
-    <p class="small" style="color:var(--danger)"><b>Don't talk to living players or react to anything they do.</b></p></div>
+  return `<div class="ghost-head"><h2>☠ Ghost Mode</h2><div class="clock">${cd(st.endsAt)}</div>
+    <p class="warn">You're out of the game. Don't talk to living players or react to anything they do.</p></div>
     <div class="tabs">${tabs}</div>${body}`;
 }
 
 function viewOver(st) {
   const r = st.result || {};
-  const col = (team) => `<div class="col ${team}"><h2>${TEAM[team]}</h2><div class="w">Watchword: <b>${esc(st.codewords?.[team] || '')}</b></div>
+  const col = (team) => `<div class="card ${team}"><h2>${TEAM[team]}</h2><div class="w">Watchword: <b>${esc(st.codewords?.[team] || '')}</b></div>
     <ul class="players">${st.teams.filter((p) => p.team === team).map((p) => `<li class="${p.alive ? '' : 'dead'}">${esc(p.name)}</li>`).join('')}</ul></div>`;
   const rp = S.replay;
   const shown = rp ? st.timeline.slice(0, rp.i) : st.timeline;
@@ -390,16 +392,15 @@ function viewOver(st) {
   const sites = rp ? board : st.sites;
   const list = shown.slice().reverse().map((e, i) => `<li class="${e.kind}${rp && i === 0 ? ' now' : ''}"><span class="t">${stamp(e.at - st.startedAt)}</span>${esc(e.text)}</li>`).join('');
   return `<div class="over-head ${r.winner || ''}">
-      <div class="small muted" style="letter-spacing:.2em;text-transform:uppercase">Game over</div>
-      <h1>${r.winner ? TEAM[r.winner] + ' wins' : 'Draw'}</h1>
+      <div class="lbl">Game over</div>
+      <h1>${r.winner ? TEAM[r.winner] + ' wins!' : 'Draw'}</h1>
       <p class="muted">${esc(r.how || '')}</p>
     </div>
     <div class="score-row"><div class="r">Red points<b>${st.scores.red}</b></div><div class="b">Blue points<b>${st.scores.blue}</b></div></div>
     <h3>Who was who</h3>
     <div class="teams">${col('red')}${col('blue')}</div>
-    <h3>Replay</h3>
-    ${siteGrid(sites, 0)}
-    ${siteKey()}
+    <h3>The final board${rp ? ' (replay)' : ''}</h3>
+    ${siteBoard(sites, 0)}
     <div class="spacer"></div>
     <button class="ghost" data-act="replay">${rp ? (rp.timer ? 'Pause' : 'Resume') : 'Play replay'}</button>
     <div class="spacer"></div>
@@ -523,8 +524,9 @@ function showScan(r) {
     empty: ['Generator empty', 'Someone took the last bullet. Another is on its way.'],
   }[r.result];
   if (r.result === 'taken') buzz([80, 40, 80]);
-  openSheet('gen', `<div class="center" style="padding-top:30px"><div class="bullet-icon" style="width:24px;height:54px;margin:0 auto 16px;display:block;${r.result === 'taken' ? '' : 'opacity:.25'}"></div>
-    <h2>${msg[0]}</h2><p class="muted">${msg[1]}</p><div class="spacer"></div><button data-act="closeSheet">OK</button></div>`);
+  openSheet('gen', `<div class="center" style="padding-top:30px">
+    <div class="token gold" style="width:110px;height:110px;margin:0 auto 20px;${r.result === 'taken' ? '' : 'opacity:.35'}"><span class="bullet-icon" style="width:22px;height:50px;margin:0"></span></div>
+    <div class="card"><h2>${msg[0]}</h2><p class="muted">${msg[1]}</p></div><div class="spacer"></div><button data-act="closeSheet">OK</button></div>`);
 }
 
 // ---------- site screen ----------
@@ -538,17 +540,21 @@ function openSite(r) {
   ov.hidden = false;
   ov.classList.add('solid');
   const label = { unclaimed: 'Unclaimed', red: 'Red', blue: 'Blue', locked: lock() }[r.state];
+  const sub = { unclaimed: 'nobody holds this space yet', red: 'holds this space', blue: 'holds this space', locked: "Locked. You can still arm it, and trigger once it unlocks." }[r.state];
+  const spaces = Array.from({ length: 10 }, (_, i) => ({ n: i + 1 }));
   ov.innerHTML = `<div class="sheet site-screen">
-    <div class="num">${esc(siteName(r.site))}</div>
-    ${hasName(r.site) ? `<div class="small muted">Site ${r.site}</div>` : ''}
-    <div class="state ${r.state}">${label}</div>
-    <p class="muted small">${r.state === 'locked' ? "Locked. You can still arm it, and trigger once it unlocks." : 'Hold to arm this site for your team.'}</p>
+    ${siteBoard(spaces, 0, r.site)}
+    <div class="result">
+      <div class="lbl">${esc(siteName(r.site))}${hasName(r.site) ? ` · space ${r.site}` : ''}</div>
+      <div class="big ${r.state}">${label}</div>
+      <div class="small muted">${sub}</div>
+    </div>
     <div class="hold-btn" id="hold">
       <svg class="ring" viewBox="0 0 100 100"><circle id="ring" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
       <span id="hold-label">Hold</span>
     </div>
     <div class="idle-bar"><div id="idle"></div></div>
-    <p class="small muted">Closes if you stop touching the screen</p>
+    <p class="hint">Hold for 5 seconds to arm. Closes if you stop touching the screen.</p>
     <div class="spacer"></div><button class="ghost" data-act="closeSite">Close</button>
   </div>`;
   const hold = $('#hold');
